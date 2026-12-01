@@ -7,7 +7,6 @@ import java.util.Optional;
 public class ElectricChargingStationNetwork {
 
     private final List<Location> locations = new ArrayList<>();
-    private final List<String> customers = new ArrayList<>(); // kann spaeter durch eine Customer-Klasse ersetzt werden
 
     public void addLocation(Location location) {
         if (location != null && findLocationByName(location.getName()).isEmpty()) {
@@ -53,17 +52,9 @@ public class ElectricChargingStationNetwork {
                 .orElse(false);
     }
 
-    public void registerCustomer(String customerName) {
-        if (customerName != null && !customerName.isBlank() && !customers.contains(customerName)) {
-            customers.add(customerName);
-        }
-    }
 
     public List<Location> getLocations() {
         return locations;
     }
 
-    public List<String> getCustomers() {
-        return customers;
-    }
 }
