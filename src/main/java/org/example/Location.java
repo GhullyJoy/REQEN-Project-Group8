@@ -4,10 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Location {
+
     private Long locationId;
     private String name;
     private String address;
-    private List<ChargingPoint> chargingPoints = new ArrayList<>(); // Composition 1..*
+    private List<ChargingPoint> chargingPoints = new ArrayList<>();
 
     public Location(Long locationId, String name, String address) {
         this.locationId = locationId;
@@ -23,8 +24,19 @@ public class Location {
         return "Station " + locationId + ": " + name + ", " + address;
     }
 
-    public Long getLocationId() { return locationId; }
-    public String getName() { return name; }
-    public String getAddress() { return address; }
-    public List<ChargingPoint> getChargingPoints() { return chargingPoints; }
+    public Long getLocationId() {
+        return locationId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public List<ChargingPoint> getChargingPoints() {
+        return chargingPoints;
+    }
 }
