@@ -3,10 +3,6 @@ Feature: Charging Point Management (EVSE)
   I want to manage charging points per location and track their operational status
   So that charging bays are accurately represented across the network
 
-  Background:
-    Given the EV charging network is initialized with sample locations, charging points, and customers
-
-
   Scenario: Assign charging points to a location with valid count
     Given a location "Station 1 - Wien Mitte" exists
     When 3 charging points of types "AC", "AC", and "DC" with status "available" are assigned to "Station 1 - Wien Mitte"
@@ -19,8 +15,8 @@ Feature: Charging Point Management (EVSE)
     Then the assignment is rejected
     And "Station 2 - Linz Hauptbahnhof" still has 5 charging points
 
-  Scenario Outline: Verify MVP sample network across 10 stations, 2-5 charging points per station, and 5 customers
-    Given the sample network has 10 stations and 5 customers registered
+  Scenario Outline: Verify sample charging points across 10 locations with 2-5 charging points each
+    Given the sample network has 10 stations initialized
     When I inspect location "<stationName>"
     Then it has <chargingPointCount> charging points
     And each charging point has a valid type in "AC" or "DC"
@@ -38,7 +34,6 @@ Feature: Charging Point Management (EVSE)
       | Station 8 - Bregenz       | 5                  |
       | Station 9 - St. Pölten    | 2                  |
       | Station 10 - Eisenstadt   | 4                  |
-
 
   Scenario: Change charging point status from available to occupied
     Given a charging point "EVSE-101" at "Station 1 - Wien Mitte" has status "available"

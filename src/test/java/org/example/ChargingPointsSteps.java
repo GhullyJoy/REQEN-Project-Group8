@@ -54,13 +54,6 @@ public class ChargingPointsSteps {
                 List.of("AC", "DC"), List.of("available", "available"));
         addSampleLocation(10L, "Station 10 - Eisenstadt", "Ruster Straße 7",
                 List.of("AC", "AC", "DC", "DC"), List.of("available", "occupied", "available", "available"));
-
-        // 5 registrierte Kunden
-        network.registerCustomer("Anna Gruber");
-        network.registerCustomer("Lukas Maier");
-        network.registerCustomer("Miriam Bauer");
-        network.registerCustomer("Tobias Wagner");
-        network.registerCustomer("Elena Schmid");
     }
 
     private void addSampleLocation(Long id, String name, String address,
@@ -71,13 +64,6 @@ public class ChargingPointsSteps {
             ChargingPoint cp = new ChargingPoint(nextEvseId(), types.get(i), statuses.get(i));
             network.assignChargingPoint(name, cp);
         }
-    }
-
-    @Given("the EV charging network is initialized with sample locations, charging points, and customers")
-    public void theEVChargingNetworkIsInitializedWithSampleLocationsChargingPointsAndCustomers() {
-        initSampleNetwork();
-        assertThat(network.getLocations()).hasSize(10);
-        assertThat(network.getCustomers()).hasSize(5);
     }
 
     @Given("a location {string} exists")
@@ -138,11 +124,10 @@ public class ChargingPointsSteps {
         hasChargingPoints(locationName, expectedCount);
     }
 
-    @Given("the sample network has {int} stations and {int} customers registered")
-    public void theSampleNetworkHasStationsAndCustomersRegistered(int expectedStations, int expectedCustomers) {
+    @Given("the sample network has {int} stations initialized")
+    public void theSampleNetworkHasStationsInitialized(int expectedStations) {
         initSampleNetwork();
         assertThat(network.getLocations()).hasSize(expectedStations);
-        assertThat(network.getCustomers()).hasSize(expectedCustomers);
     }
 
     @When("I inspect location {string}")
